@@ -1,0 +1,11 @@
+receivers:
+  netsynthetics:
+    collection_interval: 30s
+    timeout: 5s
+    probes:
+      # Missing target and protocol make this invalid for our Validate() rules.
+      - name: "invalid-probe"
+        enabled: true
+        interval: 30s
+        timeout: 5s
+

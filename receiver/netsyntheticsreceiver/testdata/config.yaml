@@ -1,0 +1,19 @@
+receivers:
+  netsynthetics:
+    collection_interval: 30s
+    timeout: 5s
+    probes:
+      - name: "frontend-http"
+        target: "https://frontend.example.com:443"
+        protocol: http
+        enabled: true
+        interval: 30s
+        timeout: 5s
+        dns: true
+      - name: "cache-tcp"
+        target: "cache.internal:11211"
+        protocol: tcp
+        enabled: true
+        interval: 10s
+        timeout: 1s
+

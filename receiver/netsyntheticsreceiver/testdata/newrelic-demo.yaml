@@ -1,0 +1,41 @@
+receivers:
+  netsynthetics:
+    collection_interval: 30s
+    probes:
+      - name: google-https
+        target: www.google.com
+        protocol: https
+        timeout: 5s
+        enabled: true
+      - name: cloudflare-dns
+        target: one.one.one.one
+        protocol: dns
+        timeout: 3s
+        enabled: true
+      - name: github-tcp
+        target: github.com:443
+        protocol: tcp
+        timeout: 5s
+        enabled: true
+      - name: opentelemetry-org
+        target: opentelemetry.io
+        protocol: https
+        timeout: 5s
+        enabled: true
+    exporter_discovery:
+      enabled: false
+
+exporters:
+  otlp:
+    endpoint: otlp.nr-data.net:4317
+    headers:
+      api-key: "2b222c711b1b2df57a43e478b6babc03FFFFNRAL"
+    compression: gzip
+  debug:
+    verbosity: detailed
+
+service:
+  pipelines:
+    metrics:
+      receivers: [netsynthetics]
+      exporters: [otlp, debug]

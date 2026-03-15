@@ -1,0 +1,14 @@
+receivers:
+  netsynthetics:
+    collection_interval: 60s
+    timeout: 5s
+    exporter_discovery:
+      enabled: true
+      discovery_interval: 5m
+      endpoints:
+        - "http://otelcol-gateway.monitoring.svc.cluster.local:4318"
+        - "https://ingest.example.com:443"
+      exporters: ["otlphttp"]
+      pipelines: ["metrics"]
+      allowed_schemes: [http, https]
+      include_localhost: false

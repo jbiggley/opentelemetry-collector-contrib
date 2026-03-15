@@ -1,0 +1,15 @@
+display_name: Network Synthetics Receiver
+type: netsynthetics
+github_project: open-telemetry/opentelemetry-collector
+
+status:
+  class: receiver
+  stability:
+    development: [metrics]
+  distributions: [contrib]
+
+tests:
+  config:
+    # Minimal placeholder config for generated lifecycle tests.
+    # This will evolve as the receiver config is implemented.
+    collection_interval: 60s
